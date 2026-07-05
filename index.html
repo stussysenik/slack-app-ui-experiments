@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windmill · Performance Reviews in Slack — Product Prototype</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Lottie web component (CDN). Swap any `src` for a lottiefiles.com / lottie.host URL. -->
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@2.0.4/dist/lottie-player.js"></script>
+</head>
+<body>
+  <!-- ===================== TOP BAR ===================== -->
+  <header class="topbar">
+    <div class="topbar__nav">
+      <button class="iconbtn" title="Back">‹</button>
+      <button class="iconbtn" title="Forward">›</button>
+      <button class="iconbtn" title="History">🕘</button>
+    </div>
+    <div class="topbar__search">
+      <span class="topbar__search-icon">🔍</span>
+      <input type="text" name="search" placeholder="Search Windmill" aria-label="Search" />
+    </div>
+    <div class="topbar__right">
+      <button class="iconbtn" title="Help">?</button>
+    </div>
+  </header>
+
+  <div class="app">
+    <!-- ===================== RAIL ===================== -->
+    <nav class="rail">
+      <div class="rail__workspace" title="Windmill">W</div>
+      <button class="rail__item rail__item--active" title="Home">🏠</button>
+      <button class="rail__item" title="DMs">💬</button>
+      <button class="rail__item" title="Activity">🔔</button>
+      <button class="rail__item" title="Later">🔖</button>
+      <button class="rail__item rail__more" title="More">⋯</button>
+      <div class="rail__spacer"></div>
+      <button class="rail__add" title="Add">＋</button>
+      <div class="rail__avatar" title="You">YO</div>
+    </nav>
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar">
+      <div class="sidebar__header">
+        <button class="sidebar__title"><span>Windmill</span><span class="caret">▾</span></button>
+        <button class="iconbtn iconbtn--light" title="New message">✎</button>
+      </div>
+      <div class="sidebar__scroll">
+        <div class="sb-section">
+          <div class="sb-section__label">Channels</div>
+          <a class="sb-item" data-sb="general"><span class="sb-item__hash">#</span> general</a>
+          <a class="sb-item" data-sb="people-ops"><span class="sb-item__hash">#</span> people-ops</a>
+          <a class="sb-item" data-sb="calibration"><span class="sb-item__hash">#</span> q2-calibration</a>
+        </div>
+        <div class="sb-section">
+          <div class="sb-section__label">Direct messages</div>
+          <a class="sb-item" data-sb="jordan"><span class="sb-presence sb-presence--on"></span> Jordan Avery</a>
+          <a class="sb-item" data-sb="priya"><span class="sb-presence"></span> Priya Nair</a>
+        </div>
+        <div class="sb-section">
+          <div class="sb-section__label">Apps</div>
+          <a class="sb-item" data-sb="windy">
+            <span class="sb-app-icon">🪁</span> Windy <span class="sb-badge" id="windyBadge">1</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== MAIN ===================== -->
+    <main class="main">
+      <div class="channel-head">
+        <div class="channel-head__title">
+          <span class="sb-app-icon sb-app-icon--lg" id="headIcon">🪁</span>
+          <div>
+            <div class="channel-head__name" id="headName">Windy <span class="tag tag--app">APP</span></div>
+            <div class="channel-head__sub" id="headSub">Your performance review copilot · gowindmill.com</div>
+          </div>
+        </div>
+        <div class="channel-head__actions">
+          <button class="ghostbtn">🪁 Windy</button>
+          <button class="ghostbtn">⋮</button>
+        </div>
+      </div>
+
+      <div class="views" id="views">
+
+        <!-- =============== VIEW: WINDY DM =============== -->
+        <section class="view" data-view="windy">
+          <div class="day-divider"><span>Today</span></div>
+
+          <article class="msg">
+            <div class="msg__avatar msg__avatar--app">🪁</div>
+            <div class="msg__body">
+              <div class="msg__meta"><span class="msg__name">Windy</span><span class="tag tag--app">APP</span><span class="msg__time">9:41 AM</span></div>
+              <p class="msg__text">Hey there 👋 It's time for the <strong>Q2 performance review cycle</strong>. Lorem ipsum dolor sit amet, consectetur adipiscing elit — I've already pulled context from your recent work so your review practically writes itself.</p>
+
+              <div class="bk-card">
+                <div class="bk-card__header">
+                  <span class="bk-card__emoji">📋</span>
+                  <div>
+                    <div class="bk-card__title">Q2 Self-Assessment &amp; Review</div>
+                    <div class="bk-card__sub">Due Friday · ~8 min · Lorem ipsum dolor sit amet</div>
+                  </div>
+                </div>
+                <p class="bk-card__text">Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.</p>
+                <div class="bk-card__fields">
+                  <div><span class="bk-field__label">Cycle</span><span class="bk-field__val">Q2 2026</span></div>
+                  <div><span class="bk-field__label">Reviewer</span><span class="bk-field__val">Jordan Avery</span></div>
+                  <div><span class="bk-field__label">Status</span><span class="bk-field__val"><span class="pill pill--warn" id="cardStatus">Not started</span></span></div>
+                  <div><span class="bk-field__label">Peers</span><span class="bk-field__val">3 invited</span></div>
+                </div>
+                <div class="bk-card__actions">
+                  <button class="btn btn--primary" id="startReviewBtn">Start review</button>
+                  <button class="btn" id="draftBtn">✨ Draft with Windy</button>
+                  <button class="btn btn--link">Remind me later</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="msg msg--ghost" id="draftMsg" hidden>
+            <div class="msg__avatar msg__avatar--app">🪁</div>
+            <div class="msg__body">
+              <div class="msg__meta"><span class="msg__name">Windy</span><span class="tag tag--app">APP</span><span class="msg__time">now</span></div>
+              <div class="typing" id="typingRow">
+                <lottie-player src="lottie/loading.json" autoplay loop style="width:64px;height:32px"></lottie-player>
+                <span class="typing__text">Windy is reading your context graph — 142 signals across Slack, GitHub &amp; Linear…</span>
+              </div>
+              <div id="draftText" hidden>
+                <p class="msg__text">✨ Here's a first draft from your actual work this quarter. Lorem ipsum dolor sit amet, consectetur adipiscing elit — edit anything before you submit.</p>
+                <div class="bk-quote">
+                  <strong>Impact —</strong> Shipped the Q2 onboarding revamp; sed do eiusmod tempor incididunt, lifting activation ~12%.<br/>
+                  <strong>Growth —</strong> Delegate earlier on cross-team work; ut enim ad minim veniam, quis nostrud.
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="msg msg--ghost" id="submittedMsg" hidden>
+            <div class="msg__avatar msg__avatar--app">🪁</div>
+            <div class="msg__body">
+              <div class="msg__meta"><span class="msg__name">Windy</span><span class="tag tag--app">APP</span><span class="msg__time">now</span></div>
+              <p class="msg__text">🎉 Review submitted! Lorem ipsum dolor sit amet — Jordan will see it in <strong>#q2-calibration</strong>, and I've nudged your 3 peers for feedback.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- =============== VIEW: 360 PEER FEEDBACK =============== -->
+        <section class="view" data-view="feedback" hidden>
+          <div class="day-divider"><span>360 feedback</span></div>
+          <article class="msg">
+            <div class="msg__avatar msg__avatar--app">🪁</div>
+            <div class="msg__body">
+              <div class="msg__meta"><span class="msg__name">Windy</span><span class="tag tag--app">APP</span><span class="msg__time">9:43 AM</span></div>
+              <p class="msg__text">I asked 3 teammates for 360° feedback on your behalf. Lorem ipsum dolor sit amet — here's how it's coming in:</p>
+              <div class="bk-card">
+                <div class="bk-card__title" style="margin-bottom:10px">Peer feedback · Q2 2026</div>
+                <div class="peer">
+                  <div class="peer__ava" style="background:#e8912d">PN</div>
+                  <div class="peer__main"><div class="peer__name">Priya Nair <span class="peer__role">Design</span></div><div class="peer__note">Consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</div></div>
+                  <span class="pill pill--ok">Submitted</span>
+                </div>
+                <div class="peer">
+                  <div class="peer__ava" style="background:#4a90d9">MR</div>
+                  <div class="peer__main"><div class="peer__name">Marco Ruiz <span class="peer__role">Eng</span></div><div class="peer__note">Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</div></div>
+                  <span class="pill pill--ok">Submitted</span>
+                </div>
+                <div class="peer">
+                  <div class="peer__ava" style="background:#9b59b6">SL</div>
+                  <div class="peer__main"><div class="peer__name">Sam Lee <span class="peer__role">PM</span></div><div class="peer__note typing__text">Windy sent a reminder · awaiting response…</div></div>
+                  <span class="pill pill--warn">Pending</span>
+                </div>
+                <div class="bk-progress"><div class="bk-progress__bar" style="width:67%"></div></div>
+                <div class="bk-card__sub">2 of 3 collected · anonymized in your summary</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- =============== VIEW: 1:1 CHECK-IN =============== -->
+        <section class="view" data-view="checkin" hidden>
+          <div class="day-divider"><span>Weekly 1:1</span></div>
+          <article class="msg">
+            <div class="msg__avatar msg__avatar--app">🪁</div>
+            <div class="msg__body">
+              <div class="msg__meta"><span class="msg__name">Windy</span><span class="tag tag--app">APP</span><span class="msg__time">8:30 AM</span></div>
+              <p class="msg__text">Your 1:1 with <strong>Jordan</strong> is at 2pm. I drafted an agenda from this week's context — lorem ipsum dolor sit amet:</p>
+              <div class="bk-card">
+                <div class="bk-card__title" style="margin-bottom:8px">📅 1:1 Agenda · You × Jordan</div>
+                <ul class="agenda">
+                  <li><span class="agenda__dot">①</span> Wins this week — sed do eiusmod tempor incididunt ut labore.</li>
+                  <li><span class="agenda__dot">②</span> Blockers — ut enim ad minim veniam, quis nostrud.</li>
+                  <li><span class="agenda__dot">③</span> Goal check: <em>"Ship pricing v2"</em> — <span class="pill pill--ok">On track</span></li>
+                </ul>
+                <div class="bk-card__actions">
+                  <button class="btn btn--primary">Add a topic</button>
+                  <button class="btn">😀 React</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- =============== VIEW: PULSE SURVEY =============== -->
+        <section class="view" data-view="pulse" hidden>
+          <div class="day-divider"><span>Pulse</span></div>
+          <article class="msg">
+            <div class="msg__avatar msg__avatar--app">🪁</div>
+            <div class="msg__body">
+              <div class="msg__meta"><span class="msg__name">Windy</span><span class="tag tag--app">APP</span><span class="msg__time">Mon 9:00 AM</span></div>
+              <p class="msg__text">Quick weekly pulse 🫶 takes 10 seconds. Lorem ipsum dolor sit amet — how was your week?</p>
+              <div class="bk-card">
+                <div class="bk-card__title" style="margin-bottom:12px">How are you feeling about work this week?</div>
+                <div class="pulse" id="pulseScale" role="radiogroup" aria-label="Pulse scale">
+                  <button class="pulse__btn" data-v="1">😞</button>
+                  <button class="pulse__btn" data-v="2">😕</button>
+                  <button class="pulse__btn" data-v="3">😐</button>
+                  <button class="pulse__btn" data-v="4">🙂</button>
+                  <button class="pulse__btn" data-v="5">😄</button>
+                </div>
+                <div class="pulse__hint" id="pulseHint">Anonymous · rolls up to team trends</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- =============== VIEW: CALIBRATION CHANNEL =============== -->
+        <section class="view" data-view="calibration" hidden>
+          <div class="day-divider"><span>Calibration</span></div>
+          <article class="msg">
+            <div class="msg__avatar" style="background:#2f7a4d;color:#fff;font-weight:800">JA</div>
+            <div class="msg__body">
+              <div class="msg__meta"><span class="msg__name">Jordan Avery</span><span class="msg__time">10:02 AM</span></div>
+              <p class="msg__text">Calibration prep for the team. Windy aggregated everything — lorem ipsum dolor sit amet. Heatmap below 👇</p>
+              <div class="bk-card" style="max-width:600px">
+                <div class="bk-card__title" style="margin-bottom:12px">Q2 Calibration · Team heatmap</div>
+                <div class="heat">
+                  <div class="heat__row heat__head"><span></span><span>Impact</span><span>Collab</span><span>Craft</span><span>Growth</span></div>
+                  <div class="heat__row"><span class="heat__name">You</span><i class="h h5"></i><i class="h h4"></i><i class="h h5"></i><i class="h h3"></i></div>
+                  <div class="heat__row"><span class="heat__name">Priya</span><i class="h h4"></i><i class="h h5"></i><i class="h h4"></i><i class="h h4"></i></div>
+                  <div class="heat__row"><span class="heat__name">Marco</span><i class="h h3"></i><i class="h h3"></i><i class="h h4"></i><i class="h h5"></i></div>
+                  <div class="heat__row"><span class="heat__name">Sam</span><i class="h h4"></i><i class="h h4"></i><i class="h h3"></i><i class="h h4"></i></div>
+                </div>
+                <div class="bk-card__sub" style="margin-top:10px">Distribution looks healthy · ut enim ad minim veniam. 0 flags.</div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- =============== VIEW: SCORECARD / WRAP =============== -->
+        <section class="view view--center" data-view="scorecard" hidden>
+          <div class="scorecard">
+            <lottie-player id="wrapPlayer" src="lottie/check.json" style="width:120px;height:120px"></lottie-player>
+            <h2 class="scorecard__title">Q2 review complete 🎉</h2>
+            <p class="scorecard__sub">Lorem ipsum dolor sit amet — self-review, 360° feedback, and calibration, all from inside Slack.</p>
+            <div class="scorecard__grid">
+              <div class="stat"><div class="stat__num">4.6</div><div class="stat__lbl">Overall</div></div>
+              <div class="stat"><div class="stat__num">3/3</div><div class="stat__lbl">Peers</div></div>
+              <div class="stat"><div class="stat__num">90%</div><div class="stat__lbl">Faster</div></div>
+              <div class="stat"><div class="stat__num">8 min</div><div class="stat__lbl">Total time</div></div>
+            </div>
+            <p class="scorecard__tagline">🪁 Windmill — <em>the context graph for your people.</em></p>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Composer -->
+      <div class="composer">
+        <div class="composer__box">
+          <div class="composer__toolbar">
+            <button class="iconbtn iconbtn--sm">B</button>
+            <button class="iconbtn iconbtn--sm"><em>i</em></button>
+            <button class="iconbtn iconbtn--sm">🔗</button>
+            <button class="iconbtn iconbtn--sm">📎</button>
+            <button class="iconbtn iconbtn--sm">😊</button>
+          </div>
+          <input class="composer__input" id="composerInput" name="message" aria-label="Message input" placeholder="Message Windy" />
+          <div class="composer__send"><button class="btn btn--primary btn--sm">Send</button></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================== REVIEW MODAL ===================== -->
+  <div class="modal-overlay" id="reviewModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__head">
+        <h2 id="modalTitle">Q2 Performance Review</h2>
+        <button class="iconbtn" id="closeModalBtn" title="Close">✕</button>
+      </div>
+      <div class="modal__body" id="modalBody">
+        <section class="step" data-step="form">
+          <p class="modal__intro">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Rate each area and add notes — Windy turns this into your final review.</p>
+          <div class="field">
+            <label class="field__label">How would you rate your impact this quarter?</label>
+            <div class="rating" data-name="impact" role="radiogroup" aria-label="Impact rating">
+              <button class="star" data-v="1">★</button><button class="star" data-v="2">★</button><button class="star" data-v="3">★</button><button class="star" data-v="4">★</button><button class="star" data-v="5">★</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label">Collaboration &amp; teamwork</label>
+            <div class="rating" data-name="collab" role="radiogroup" aria-label="Collaboration rating">
+              <button class="star" data-v="1">★</button><button class="star" data-v="2">★</button><button class="star" data-v="3">★</button><button class="star" data-v="4">★</button><button class="star" data-v="5">★</button>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field__label" for="wins">Highlights &amp; wins</label>
+            <textarea id="wins" class="field__textarea" rows="3" placeholder="Lorem ipsum dolor sit amet, consectetur adipiscing elit…"></textarea>
+          </div>
+          <div class="field">
+            <label class="field__label" for="growth">Areas for growth</label>
+            <textarea id="growth" class="field__textarea" rows="3" placeholder="Ut enim ad minim veniam, quis nostrud exercitation…"></textarea>
+          </div>
+        </section>
+        <section class="step step--center" data-step="submitting" hidden>
+          <lottie-player src="lottie/star.json" autoplay loop style="width:120px;height:120px"></lottie-player>
+          <p class="modal__intro">Windy is finalizing your review…</p>
+        </section>
+        <section class="step step--center" data-step="done" hidden>
+          <lottie-player id="donePlayer" src="lottie/check.json" autoplay style="width:140px;height:140px"></lottie-player>
+          <h3 class="done__title">Review submitted 🎉</h3>
+          <p class="modal__intro">Nice work! Lorem ipsum dolor sit amet — Jordan will see your review in <strong>#q2-calibration</strong>. We'll nudge your peers too.</p>
+        </section>
+      </div>
+      <div class="modal__foot" id="modalFoot">
+        <button class="btn btn--link" id="cancelBtn">Cancel</button>
+        <button class="btn btn--primary" id="submitBtn">Submit review</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- confetti overlay -->
+  <div class="confetti-overlay" id="confettiOverlay" hidden>
+    <lottie-player id="confettiPlayer" src="lottie/confetti.json" style="width:min(680px,90vw);height:min(680px,90vh)"></lottie-player>
+  </div>
+
+  <!-- ===================== TOUR BAR ===================== -->
+  <div class="tourbar" id="tourbar">
+    <button class="tour__arrow" id="prevBtn" title="Previous (←)">◀</button>
+    <div class="tour__center">
+      <div class="tour__caption">
+        <span class="tour__step" id="tourStep">1 / 9</span>
+        <span class="tour__title" id="tourTitle">Windy kicks off the cycle</span>
+      </div>
+      <div class="tour__desc" id="tourDesc">A performance review lands right in Slack — no new app to learn.</div>
+      <div class="tour__dots" id="tourDots"></div>
+    </div>
+    <button class="tour__arrow" id="nextBtn" title="Next (→)">▶</button>
+    <button class="tour__play" id="autoBtn" title="Auto-play">▶ Auto</button>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
